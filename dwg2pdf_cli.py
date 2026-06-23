@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-dxf2pdf —— 将 CAD 图纸导出为「最小矩形包含全部可见内容」的矢量 PDF
+dwg2pdf —— 将 CAD 图纸导出为「最小矩形包含全部可见内容」的矢量 PDF
 
 固化了以下经验性处理(这些是把同类任务做对的关键):
   1. 自动计算所有实体的真实边界框(bbox.extents, fast=False),页面 = 该框 + 边距。
@@ -15,9 +15,9 @@ dxf2pdf —— 将 CAD 图纸导出为「最小矩形包含全部可见内容」
   - .dwg            若系统装有 dwg2dxf / ODA File Converter 则自动转换，否则报错提示。
 
 用法示例：
-  python3 dxf2pdf.py 平面图.dxf
-  python3 dxf2pdf.py 平面图.dxf -o out.pdf --margin 0.03 --color color --height 20
-  python3 dxf2pdf.py 平面图.dwg            # 需要 dwg2dxf 在 PATH 中
+  python3 dwg2pdf.py 平面图.dxf
+  python3 dwg2pdf.py 平面图.dxf -o out.pdf --margin 0.03 --color color --height 20
+  python3 dwg2pdf.py 平面图.dwg            # 需要 dwg2dxf 在 PATH 中
 """
 import argparse
 import os
@@ -95,7 +95,7 @@ def ensure_dxf(input_path):
             "检测到 DWG 输入,但系统未安装 DWG→DXF 转换器。\n"
             "请先在 CAD 中另存为 DXF,或安装 LibreDWG(dwg2dxf)/ODA File Converter 后重试。"
         )
-    tmp_dir = tempfile.mkdtemp(prefix="dxf2pdf_")
+    tmp_dir = tempfile.mkdtemp(prefix="dwg2pdf_")
     out_dxf = os.path.join(tmp_dir, os.path.splitext(os.path.basename(input_path))[0] + ".dxf")
     if "dwg2dxf" in converter:
         subprocess.run([converter, "-o", out_dxf, input_path], check=True)

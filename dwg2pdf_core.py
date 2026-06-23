@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-dxf2pdf_core —— 渲染核心,供 GUI 与命令行共用。
+dwg2pdf_core —— 渲染核心,供 GUI 与命令行共用。
 
 对外只暴露一个函数 convert_to_pdf(...),返回 (output_path, info_dict)。
 所有经验性处理(最小边界框 / color-7 白线隐形 / CJK 字体 / 发丝线 / 零白边 / DWG 转换)都在这里。
@@ -94,7 +94,7 @@ def _ensure_dxf(input_path):
             "请安装 LibreDWG（brew install libredwg）或 ODA File Converter，\n"
             "或先在 CAD 中另存为 DXF 后再拖入。"
         )
-    tmp_dir = tempfile.mkdtemp(prefix="dxf2pdf_")
+    tmp_dir = tempfile.mkdtemp(prefix="dwg2pdf_")
     base = os.path.splitext(os.path.basename(input_path))[0]
     out_dxf = os.path.join(tmp_dir, base + ".dxf")
     if kind == "libredwg":

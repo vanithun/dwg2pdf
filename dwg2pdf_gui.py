@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-DXF2PDF.app —— 拖拽 DXF/DWG 进窗口，即生成「最小矩形包含全部内容」的矢量 PDF。
+DWG2PDF.app —— 拖拽 DXF/DWG 进窗口，即生成「最小矩形包含全部内容」的矢量 PDF。
 
 GUI 用 Tkinter（macOS 自带）+ tkinterdnd2（拖拽支持）。
 拖入文件后在后台线程渲染，避免界面卡死；完成后在 Finder 中高亮输出文件。
@@ -20,7 +20,7 @@ except Exception:
     _HAS_DND = False
     TkinterDnD = None
 
-import dxf2pdf_core as core
+import dwg2pdf_core as core
 
 
 SUPPORTED = (".dxf", ".dwg")
@@ -29,7 +29,7 @@ SUPPORTED = (".dxf", ".dwg")
 class App:
     def __init__(self, root):
         self.root = root
-        root.title("DXF2PDF — 最小边界框出图")
+        root.title("DWG2PDF — 最小边界框出图")
         root.geometry("520x420")
         root.minsize(460, 380)
 

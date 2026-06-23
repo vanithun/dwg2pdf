@@ -1,5 +1,5 @@
 #!/bin/bash
-# 一键打包 DXF2PDF.app —— 在 macOS 上运行
+# 一键打包 DWG2PDF.app —— 在 macOS 上运行
 # 用法:  chmod +x build_app.command && ./build_app.command
 #        或直接在 Finder 里双击 build_app.command
 
@@ -7,7 +7,7 @@ set -e
 cd "$(dirname "$0")"
 
 echo "================================================"
-echo "  DXF2PDF —— Mac 应用打包脚本"
+echo "  DWG2PDF —— Mac 应用打包脚本"
 echo "================================================"
 echo ""
 
@@ -48,7 +48,7 @@ python3 setup.py py2app
 echo ""
 echo "================================================"
 echo "✅ 打包完成！"
-echo "   应用位置: $(pwd)/dist/DXF2PDF.app"
+echo "   应用位置: $(pwd)/dist/DWG2PDF.app"
 echo ""
 echo "   把它拖进「应用程序」文件夹即可。"
 echo "   首次打开若提示「无法验证开发者」，"
